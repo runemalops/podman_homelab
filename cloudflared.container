@@ -1,0 +1,16 @@
+[Unit]
+Description=Cloudflared container
+After=local-fs.target
+
+[Container] 
+ContainerName=Cloudflared
+Image=docker://docker.io/cloudflare/cloudflared:latest 
+Exec=tunnel --loglevel debug --no-autoupdate run --token TOKEN
+Network=host
+
+[Service] 
+Restart=on-failure 
+TimeoutStartSec=900  
+
+[Install] 
+WantedBy=multi-user.target default.target

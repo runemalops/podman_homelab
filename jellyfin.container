@@ -1,0 +1,20 @@
+[Unit]
+Description=jellyfin
+
+[Container]
+Image=docker.io/jellyfin/jellyfin:latest
+AutoUpdate=registry
+PublishPort=8096:8096/tcp
+UserNS=keep-id
+AddDevice=/dev/dri/:/dev/dri/
+Volume=/MOUNTPOINT/Projects/jellyfin/config:/config:Z
+Volume=/MOUNTPOINT/Projects/jellyfin/cache:/cache:Z
+Volume=/MOUNTPOINT/Projects/jellyfin/media:/media:Z
+
+[Service]
+# Inform systemd of additional exit status
+SuccessExitStatus=0 143
+
+[Install]
+# Start by default on boot
+WantedBy=default.target
